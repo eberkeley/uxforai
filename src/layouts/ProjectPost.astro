@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = CollectionEntry<'projects'>['data'];
+
+const { title, description, pubDate, heroImage, tags, projectUrl, repoUrl } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<article>
+		<div class="hero-image">
+			{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+		</div>
+		<div class="prose">
+			<div class="title">
+				<div class="date">
+					<FormattedDate date={pubDate} />
+				</div>
+				<h1>{title}</h1>
+				{
+					tags.length > 0 && (
+						<div class="tags">
+							{tags.map((tag) => (
+								<span class="tag">{tag}</span>
+							))}
+						</div>
+					)
+				}
+				<div class="links">
+					{projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer">Live Site &rarr;</a>}
+					{repoUrl && <a href={repoUrl} target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>}
+				</div>
+				<hr />
+			</div>
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.hero-image {
+		width: 100%;
+	}
+	.hero-image img {
+		display: block;
+		margin: 0 auto;
+		border-radius: 12px;
+		box-shadow: var(--box-shadow);
+	}
+	.prose {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: auto;
+		padding: 1em;
+		color: rgb(var(--gray-dark));
+	}
+	.title {
+		margin-bottom: 1em;
+		padding: 1em 0;
+		text-align: center;
+		line-height: 1;
+	}
+	.title h1 {
+		margin: 0 0 0.5em 0;
+	}
+	.date {
+		margin-bottom: 0.5em;
+		color: rgb(var(--gray));
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		justify-content: center;
+		margin: 0.75em 0;
+	}
+	.tag {
+		background: rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+		border-radius: 4px;
+		padding: 0.2em 0.6em;
+		font-size: 0.8em;
+	}
+	.links {
+		display: flex;
+		gap: 1em;
+		justify-content: center;
+		margin: 0.75em 0;
+	}
+	.links a {
+		color: var(--accent);
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.links a:hover {
+		text-decoration: underline;
+	}
+</style>
